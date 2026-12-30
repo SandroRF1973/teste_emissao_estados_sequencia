@@ -45,6 +45,17 @@ void main() {
       // Assert
       expect(productController.state, isA<SuccessState>());
     });
+
+    test('Should generate states in sequence', () {
+      final ProductController productController = ProductController();
+
+      expect(
+        productController.asStream(),
+        emitsInOrder([isInstanceOf<InitialState>(), isInstanceOf<LoadingState>(), isInstanceOf<SuccessState<List<Product>>>()]),
+      );
+
+      productController.getProducts();
+    });
   });
 }
 
