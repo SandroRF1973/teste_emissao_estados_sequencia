@@ -15,3 +15,5 @@ class StateObservable<T> extends ChangeState implements ObservableState {
 
   StateObservable(this._state);
 }
+
+extension ObservableStream<T> on StateObservable<T> {}
