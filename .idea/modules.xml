@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/teste_emissao_estados_sequencia.iml" filepath="$PROJECT_DIR$/teste_emissao_estados_sequencia.iml" />
+      <module fileurl="file://$PROJECT_DIR$/android/teste_emissao_estados_sequencia_android.iml" filepath="$PROJECT_DIR$/android/teste_emissao_estados_sequencia_android.iml" />
+    </modules>
+  </component>
+</project>
