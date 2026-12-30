@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:teste_emissao_estados_sequencia/controllers/state_observable.dart';
 
@@ -81,6 +82,15 @@ void main() {
 
       productController.getProducts();
       productController.generateError();
+    });
+
+    test('TestingValueNotifier', () {
+      final valueNotifier = ValueNotifier(0);
+
+      expect(valueNotifier.asStream(), emitsInOrder([0, 1, 2]));
+
+      valueNotifier.value++;
+      valueNotifier.value++;
     });
   });
 }
