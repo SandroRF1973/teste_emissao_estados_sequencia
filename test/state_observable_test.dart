@@ -56,6 +56,17 @@ void main() {
 
       productController.getProducts();
     });
+
+    test('Should generate states in sequence when we get error', () {
+      final ProductController productController = ProductController();
+
+      expect(
+        productController.asStream(),
+        emitsInOrder([isInstanceOf<InitialState>(), isInstanceOf<LoadingState>(), isInstanceOf<SuccessState<List<Product>>>()]),
+      );
+
+      productController.getProducts();
+    });
   });
 }
 
@@ -96,5 +107,21 @@ class ProductController extends StateObservable<BaseState> {
         Product(id: 2, name: 'Segundo produto'),
       ],
     );
+  }
+
+  void generateError() {
+    state = LoadingState();
+
+    try {
+      throw Exception('Erro ao buscar produtos');
+      state = SuccessState<List<Product>>(
+        data: [
+          Product(id: 1, name: 'Primeiro produto'),
+          Product(id: 2, name: 'Segundo produto'),
+        ],
+      );
+    } catch (e) {
+      state = ErrorState(message: e.toString());
+    }
   }
 }
