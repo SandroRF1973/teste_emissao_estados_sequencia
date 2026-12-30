@@ -60,12 +60,27 @@ void main() {
     test('Should generate states in sequence when we get error', () {
       final ProductController productController = ProductController();
 
+      expect(productController.asStream(), emitsInOrder([isInstanceOf<InitialState>(), isInstanceOf<LoadingState>(), isInstanceOf<ErrorState>()]));
+
+      productController.generateError();
+    });
+
+    test('Should generate states in sequence', () {
+      final ProductController productController = ProductController();
+
       expect(
         productController.asStream(),
-        emitsInOrder([isInstanceOf<InitialState>(), isInstanceOf<LoadingState>(), isInstanceOf<SuccessState<List<Product>>>()]),
+        emitsInOrder([
+          isInstanceOf<InitialState>(),
+          isInstanceOf<LoadingState>(),
+          isInstanceOf<SuccessState>(),
+          isInstanceOf<LoadingState>(),
+          isInstanceOf<ErrorState>(),
+        ]),
       );
 
       productController.getProducts();
+      productController.generateError();
     });
   });
 }
