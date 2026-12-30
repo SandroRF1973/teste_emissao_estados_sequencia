@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:teste_emissao_estados_sequencia/contracts/observable_state.dart';
 import 'package:teste_emissao_estados_sequencia/controllers/change_state.dart';
 
@@ -16,4 +18,18 @@ class StateObservable<T> extends ChangeState implements ObservableState {
   StateObservable(this._state);
 }
 
-extension ObservableStream<T> on StateObservable<T> {}
+extension ObservableStream<T> on StateObservable<T> {
+  Stream<T> asStream() {
+    StreamController<T> streamController = StreamController<T>();
+
+    streamController.add(state); //InitialState
+
+    void callback() {
+      streamController.add(state); //Loading -> SuccessState
+    }
+
+    addListener(callback);
+
+    return streamController.stream;
+  }
+}
